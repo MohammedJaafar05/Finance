@@ -1,0 +1,73 @@
+/* ---------- Colours (used as variables below) ---------- */
+.root {
+    -app-primary: #1c5cab;
+    -app-income: #006300;
+    -app-danger: #b3261e;
+    -app-line: #e1e0d9;
+    -app-sidebar: #16263d;
+
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-background: #f5f6f8;
+    -fx-accent: -app-primary;
+    -fx-focus-color: -app-primary;
+
+    /* Charts: blue, orange, aqua, yellow, magenta, grey. Checked for colour-blind readers. */
+    CHART_COLOR_1: #2a78d6;
+    CHART_COLOR_2: #eb6834;
+    CHART_COLOR_3: #1baf7a;
+    CHART_COLOR_4: #eda100;
+    CHART_COLOR_5: #e87ba4;
+    CHART_COLOR_6: #898781;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar { -fx-background-color: -app-sidebar; }
+.app-title { -fx-text-fill: white; -fx-font-size: 1.3em; -fx-font-weight: bold; -fx-padding: 0 0 12 4; }
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6;
+    -fx-text-fill: #d5deea;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8 12;
+}
+.nav-button:hover { -fx-background-color: #24395a; }
+.nav-button:selected { -fx-background-color: -app-primary; -fx-text-fill: white; }
+.nav-button:focused { -fx-border-color: white; } /* keyboard users must see where they are */
+
+/* ---------- Screens ---------- */
+.screen-title { -fx-font-size: 1.6em; -fx-font-weight: bold; }
+.card { -fx-background-color: white; -fx-background-radius: 8; -fx-padding: 12; }
+.figure { -fx-font-size: 1.7em; -fx-font-weight: bold; }
+
+.button.primary { -fx-base: -app-primary; -fx-text-fill: white; }
+.button.danger { -fx-text-fill: -app-danger; }
+
+.table-view { -fx-background-color: white, white; -fx-border-color: -app-line; }
+.table-view .column-header, .table-view .filler, .table-view .column-header-background {
+    -fx-background-color: #eceef2;
+}
+.table-view .column-header { -fx-padding: 4 0; }
+.table-cell { -fx-alignment: CENTER_LEFT; -fx-padding: 6 8; -fx-border-color: transparent; }
+.table-row-cell { -fx-cell-size: 32; }
+/* Same colour with or without focus, so the white text below is always readable */
+.table-row-cell:selected { -fx-background-color: -app-primary; }
+.table-row-cell:selected .table-cell { -fx-text-fill: white; }
+
+/* ---------- Amounts and budgets: the sign or text carries the meaning, colour only supports it ---------- */
+.money-cell { -fx-alignment: CENTER-RIGHT; }
+.money-cell:positive { -fx-text-fill: -app-income; }
+.money-cell:negative { -fx-text-fill: -app-danger; }
+.progress-bar:over-budget { -fx-accent: -app-danger; }
+.label:over-budget, .warning { -fx-text-fill: -app-danger; -fx-font-weight: bold; }
+/* Keeps text readable on a selected row */
+.table-row-cell:selected .money-cell, .table-row-cell:selected .label { -fx-text-fill: white; }
+
+/* ---------- Charts ---------- */
+.chart-title { -fx-font-size: 1.1em; -fx-font-weight: bold; }
+.chart-legend, .chart-plot-background { -fx-background-color: transparent; }
+.chart-vertical-grid-lines, .chart-alternative-row-fill { -fx-stroke: transparent; -fx-fill: transparent; }
+.chart-horizontal-grid-lines { -fx-stroke: -app-line; -fx-stroke-dash-array: none; }
+.chart-bar { -fx-background-color: -fx-bar-fill; -fx-background-radius: 4 4 0 0; -fx-background-insets: 0; }
+.chart-pie { -fx-background-color: -fx-pie-color; -fx-background-insets: 1; -fx-border-color: transparent; }

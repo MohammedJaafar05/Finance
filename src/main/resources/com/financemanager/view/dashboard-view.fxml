@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.financemanager.controller.DashboardController">
+    <padding><Insets topRightBottomLeft="16"/></padding>
+
+    <Label text="Dashboard" styleClass="screen-title"/>
+
+    <HBox spacing="12">
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="200">
+            <Label text="Total balance"/>
+            <Label fx:id="balanceLabel" styleClass="figure"/>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="200">
+            <Label text="Income this month"/>
+            <Label fx:id="incomeLabel" styleClass="figure"/>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="200">
+            <Label text="Expenses this month"/>
+            <Label fx:id="expenseLabel" styleClass="figure"/>
+        </VBox>
+    </HBox>
+
+    <!-- Animation is off because the charts are rebuilt on every visit -->
+    <HBox spacing="12" VBox.vgrow="ALWAYS">
+        <StackPane styleClass="card" HBox.hgrow="ALWAYS" prefWidth="400" minWidth="0" minHeight="0">
+            <PieChart fx:id="spendingChart" title="Spending by category this month" animated="false"
+                      labelsVisible="false" minWidth="0" minHeight="0"/>
+            <Label fx:id="noSpendingLabel" text="No spending this month"/>
+        </StackPane>
+        <StackPane styleClass="card" HBox.hgrow="ALWAYS" prefWidth="400" minWidth="0" minHeight="0">
+            <BarChart fx:id="monthsChart" title="Last 6 months" animated="false" barGap="2" categoryGap="10"
+                      minWidth="0" minHeight="0">
+                <xAxis><CategoryAxis animated="false"/></xAxis>
+                <yAxis><NumberAxis animated="false" minorTickVisible="false"/></yAxis>
+            </BarChart>
+        </StackPane>
+    </HBox>
+</VBox>
